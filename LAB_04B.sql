@@ -1,0 +1,144 @@
+-- Create and use database
+CREATE DATABASE LAB_4B;
+USE LAB_4B;
+
+--------------------
+-- PART – A -------
+--------------------
+
+-- 1. Update deposit amount of all customers from 3000 to 5000
+UPDATE DEPOSIT
+SET AMOUNT = 5000
+WHERE AMOUNT = 3000;
+SELECT * FROM DEPOSIT;
+
+-- 2. Change branch name of ANIL from VRCE to C.G. ROAD
+UPDATE BORROW
+SET BNAME = 'C.G. ROAD'
+WHERE CNAME = 'ANIL' AND BNAME = 'VRCE';
+SELECT * FROM BORROW;
+
+-- 3. Update Account No of SANDIP to 111 & Amount to 5000
+UPDATE DEPOSIT
+SET ACTNO = 111, AMOUNT = 5000
+WHERE CNAME = 'SANDIP';
+SELECT * FROM DEPOSIT;
+
+-- 4. Update amount of KRANTI to 7000
+UPDATE DEPOSIT
+SET AMOUNT = 7000
+WHERE CNAME = 'KRANTI';
+SELECT * FROM DEPOSIT;
+
+-- 5. Update branch name from ANDHERI to ANDHERI WEST
+UPDATE DEPOSIT
+SET BNAME = 'ANDHERI WEST'
+WHERE BNAME = 'ANDHERI';
+SELECT * FROM DEPOSIT;
+
+-- 6. Update branch name of MEHUL to NEHRU PALACE
+UPDATE DEPOSIT
+SET BNAME = 'NEHRU PALACE'
+WHERE CNAME = 'MEHUL';
+SELECT * FROM DEPOSIT;
+
+-- 7. Update deposit amount to 5000 where ACTNO between 103 and 107
+UPDATE DEPOSIT
+SET AMOUNT = 5000
+WHERE ACTNO BETWEEN 103 AND 107;
+SELECT * FROM DEPOSIT;
+
+-- 8. Update ADATE of ANIL to '1995-04-01'
+UPDATE DEPOSIT
+SET ADATE = '1995-04-01'
+WHERE CNAME = 'ANIL';
+SELECT * FROM DEPOSIT;
+
+-- 9. Update amount of MINU to 10000
+UPDATE DEPOSIT
+SET AMOUNT = 10000
+WHERE CNAME = 'MINU';
+SELECT * FROM DEPOSIT;
+
+-- 10. Update amount and date of PRAMOD
+UPDATE DEPOSIT
+SET AMOUNT = 5000, ADATE = '1996-04-01'
+WHERE CNAME = 'PRAMOD';
+SELECT * FROM DEPOSIT;
+
+
+--------------------
+-- PART – B -------
+--------------------
+
+-- 1. Give 10% increment in loan amount (Use BORROW Table, not DEPOSIT)
+UPDATE BORROW
+SET AMOUNT = AMOUNT * 1.10;
+SELECT * FROM BORROW;
+
+-- 2. Customer deposits additional 20%
+UPDATE DEPOSIT
+SET AMOUNT = AMOUNT * 1.20;
+SELECT * FROM DEPOSIT;
+
+-- 3. Increase amount by 1000
+UPDATE DEPOSIT
+SET AMOUNT = AMOUNT + 1000;
+SELECT * FROM DEPOSIT;
+
+-- 4. Set amount to 7000, branch to CENTRAL where name is MEHUL and loan no is even
+UPDATE BORROW
+SET AMOUNT = 7000, BNAME = 'CENTRAL'
+WHERE CNAME = 'MEHUL' AND LOANNO % 2 = 0;
+SELECT * FROM BORROW;
+
+-- 5. Set date and amount for users in VRCE and ACTNO < 105
+UPDATE DEPOSIT
+SET ADATE = '2022-05-15', AMOUNT = 2500
+WHERE BNAME = 'VRCE' AND ACTNO < 105;
+SELECT * FROM DEPOSIT;
+
+
+--------------------
+-- PART – C -------
+--------------------
+
+-- 1. Set amount of loan no 321 to NULL
+UPDATE BORROW
+SET AMOUNT = NULL
+WHERE LOANNO = 321;
+SELECT * FROM BORROW;
+
+-- 2. Set branch name of KRANTI to NULL
+UPDATE BORROW
+SET BNAME = NULL
+WHERE CNAME = 'KRANTI';
+SELECT * FROM BORROW;
+
+-- 3. Display name of borrowers with NULL loan number
+SELECT CNAME
+FROM BORROW
+WHERE LOANNO IS NULL;
+
+-- 4. Display borrowers who have a branch (i.e., BNAME is NOT NULL)
+SELECT *
+FROM BORROW
+WHERE BNAME IS NOT NULL;
+
+-- 5. Update amount = 5000, branch = VRCE, name = DARSHAN where loan no is 481
+UPDATE BORROW
+SET AMOUNT = 5000, BNAME = 'VRCE', CNAME = 'DARSHAN'
+WHERE LOANNO = 481;
+SELECT * FROM BORROW;
+
+-- 6. Set ADATE to 2021-01-01 where amount < 2000
+UPDATE DEPOSIT
+SET ADATE = '2021-01-01'
+WHERE AMOUNT < 2000;
+SELECT * FROM DEPOSIT;
+
+-- 7. Set ADATE to NULL and BNAME to 'ANDHERI' for ACTNO = 110
+UPDATE DEPOSIT
+SET ADATE = NULL, BNAME = 'ANDHERI'
+WHERE ACTNO = 110;
+SELECT * FROM DEPOSIT;
